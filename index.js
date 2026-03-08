@@ -16,12 +16,16 @@ const supabase = createClient(
 );
 
 const authRoutes = require("./routes/auth")(supabase, bcrypt);
+const noticeRoutes = require("./routes/notice")(supabase);
+const homeRoutes = require("./routes/home")(supabase);
 
 app.get("/", (req, res) => {
   res.send("মোড়াগাছা মাধ্যামিক বিদ্যালয়ের এপিআই সেকশনে তে আপনাকে স্বাগতম!");
 });
 
 app.use("/auth", authRoutes);
+app.use("/notices", noticeRoutes);
+app.use("/home", homeRoutes);
 
 // ----------------------------Users----------------------------------//
 
@@ -74,82 +78,6 @@ app.use("/auth", authRoutes);
 //     res.status(500).send({ error: "Database deletion failed" });
 //   } else {
 //     res.status(200).send({ message: "User deleted successfully" });
-//   }
-// });
-
-// -------------------------------------------------------------------//
-
-// ----------------------------Notice----------------------------------//
-
-// app.post("/api/notices", async (req, res) => {
-//   const noticeDetails = req.body;
-//   const { data, error } = await supabase
-//     .from("notices")
-//     .insert(noticeDetails)
-//     .select();
-
-//   if (error) {
-//     res.status(500).send({ error: "Database insertion failed" });
-//   } else {
-//     res
-//       .status(200)
-//       .send({ message: "Notice added successfully", id: data[0]?.notice_id });
-//   }
-// });
-
-// app.get("/api/notices", async (req, res) => {
-//   const { data, error } = await supabase.from("notices").select("*");
-
-//   if (error) {
-//     console.error("Supabase error:", error);
-//     res
-//       .status(500)
-//       .send({ error: "Database retrieval failed", details: error.message });
-//   } else {
-//     res.status(200).send(data);
-//   }
-// });
-
-// app.get("/api/notices/:notice_id", async (req, res) => {
-//   const noticeId = req.params.notice_id;
-//   const { data, error } = await supabase
-//     .from("notices")
-//     .select("*")
-//     .eq("notice_id", noticeId);
-
-//   if (error) {
-//     res.status(500).send({ error: "Database retrieval failed" });
-//   } else {
-//     res.status(200).send(data);
-//   }
-// });
-
-// app.patch("/api/notices/:notice_id", async (req, res) => {
-//   const noticeId = req.params.notice_id;
-//   const updatedDetails = req.body;
-//   const { error } = await supabase
-//     .from("notices")
-//     .update(updatedDetails)
-//     .eq("notice_id", noticeId);
-
-//   if (error) {
-//     res.status(500).send({ error: "Database update failed" });
-//   } else {
-//     res.status(200).send({ message: "Notice updated successfully" });
-//   }
-// });
-
-// app.delete("/api/notices/:notice_id", async (req, res) => {
-//   const noticeId = req.params.notice_id;
-//   const { error } = await supabase
-//     .from("notices")
-//     .update({ is_deleted: true })
-//     .eq("notice_id", noticeId);
-
-//   if (error) {
-//     res.status(500).send({ error: "Database deletion failed" });
-//   } else {
-//     res.status(200).send({ message: "Notice deleted successfully" });
 //   }
 // });
 
